@@ -1,7 +1,4 @@
--- Seed: 20 Knowledge Nodes + Templates + Matters + Section Mappings
--- Run after schema.sql
 
--- Knowledge Nodes (20 firm knowledge nodes from assessment)
 INSERT INTO knowledge_nodes (node_id, node_type, title, content, practice_area, tags, client_id, matter_id) VALUES
 ('C-001', 'CONSTRAINT', 'Bail argument sequence', 'Standard bail argument sequence: cooperation with investigation first, then no flight risk, then no evidence tampering, then parity with co-accused.', 'criminal', '["bail", "argument_sequence"]', NULL, NULL),
 ('C-002', 'CONSTRAINT', 'Passport surrender undertaking', 'For bail applications, always include undertaking to surrender passport if client has foreign travel history.', 'criminal', '["bail", "passport"]', NULL, NULL),
@@ -27,7 +24,6 @@ INSERT INTO knowledge_nodes (node_id, node_type, title, content, practice_area, 
 ('CF-005', 'CLIENT_FACT', 'Ravi minority shareholder facts', 'Client Ravi Investments: 15% minority shareholder, documented emails showing exclusion from board since March 2024.', 'corporate', '["nclt", "client"]', 'client_ravi', 'matter_nclt_001')
 ON CONFLICT (node_id) DO NOTHING;
 
--- Section Mappings (30 entries)
 INSERT INTO section_mappings (old_section, new_section, old_act, new_act) VALUES
 ('Section 302 IPC', 'Section 101 BNS', 'IPC', 'BNS'),
 ('Section 304 IPC', 'Section 105 BNS', 'IPC', 'BNS'),
@@ -61,14 +57,12 @@ INSERT INTO section_mappings (old_section, new_section, old_act, new_act) VALUES
 ('Section 65B IEA', 'Section 63 BSA', 'IEA', 'BSA')
 ON CONFLICT (old_section, old_act) DO NOTHING;
 
--- Court Formats
 INSERT INTO court_formats (court_code, court_name, header_template, party_format, closing_format) VALUES
 ('delhi_hc', 'High Court of Delhi', 'IN THE HIGH COURT OF DELHI AT NEW DELHI', '{accused_name} S/o {father_name}\nR/o {address}\n...Applicant\n\nVersus\n\nState of NCT of Delhi\n...Respondent', 'AND FOR THIS ACT OF KINDNESS, THE APPLICANT AS IN DUTY BOUND SHALL EVER PRAY.'),
 ('sessions_patiala', 'Sessions Court, Patiala House', 'IN THE COURT OF SESSIONS JUDGE\nPATIALA HOUSE COURTS, NEW DELHI', '{accused_name} S/o {father_name}\nR/o {address}\n...Accused/Applicant\n\nVersus\n\nState\n...Prosecution', 'It is, therefore, most respectfully prayed that bail may be granted.'),
 ('nclt_delhi', 'NCLT New Delhi Bench', 'BEFORE THE NATIONAL COMPANY LAW TRIBUNAL\nNEW DELHI BENCH', '{petitioner_name}\n...Petitioner\n\nVersus\n\n{respondent_name}\n...Respondent', 'It is, therefore, most respectfully prayed as above.')
 ON CONFLICT (court_code) DO NOTHING;
 
--- Legal Matters (8 matters)
 INSERT INTO legal_matters (matter_id, title, client_name, practice_area, court_type, description, default_query, client_id, matter_ref, tags) VALUES
 ('matter_bail_001', 'Bail Application', 'Rajesh Kumar', 'criminal', 'high_court', 'Anticipatory bail under Section 318 BNS, FIR 189/2026, PS Saket.', 'Draft anticipatory bail for client Rajesh Kumar accused under Section 318 BNS, FIR 189/2026, PS Saket. First-time offender who cooperated with investigation.', 'client_rajesh', 'matter_bail_001', '["bail", "anticipatory", "delhi", "section_318"]'),
 ('matter_quash_001', 'FIR Quashing', 'Anil Verma', 'criminal', 'high_court', 'FIR quashing under Section 351 + 61 BNS.', 'Draft FIR quashing petition for Anil Verma under Section 528 BNSS. Charges under Section 351 BNS and Section 61 BNS, FIR 312/2026, PS Mehrauli. Purely civil dispute.', NULL, NULL, '["quashing", "fir", "delhi"]'),
@@ -79,6 +73,3 @@ INSERT INTO legal_matters (matter_id, title, client_name, practice_area, court_t
 ('matter_property_001', 'Property Dispute', 'Sunita Gupta', 'property', 'na', 'Property dispute, Civil Court Delhi.', 'Draft RERA complaint for Sunita Gupta regarding delayed possession in residential project.', NULL, NULL, '["rera", "property"]'),
 ('matter_family_001', 'Family Law', 'Anonymous', 'family', 'na', 'Family court divorce and maintenance.', 'Draft divorce petition with maintenance claim under Section 144 BNSS for working wife.', NULL, NULL, '["divorce", "maintenance", "family"]')
 ON CONFLICT (matter_id) DO NOTHING;
-
--- Note: legal_templates are loaded via application seed (local-data.ts)
--- Copy template system_prompts from src/lib/data/local-data.ts into Supabase if needed

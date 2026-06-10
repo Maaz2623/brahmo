@@ -1,7 +1,4 @@
--- BRAHMO India Legal — Unified Schema
--- ONE set of tables for ALL practice areas (criminal, corporate, family, property)
 
--- Legal Templates (criminal AND corporate in one table)
 CREATE TABLE IF NOT EXISTS legal_templates (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   template_id TEXT UNIQUE NOT NULL,
@@ -16,7 +13,6 @@ CREATE TABLE IF NOT EXISTS legal_templates (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Firm Knowledge Nodes (all practice areas)
 CREATE TABLE IF NOT EXISTS knowledge_nodes (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   node_id TEXT UNIQUE NOT NULL,
@@ -30,7 +26,6 @@ CREATE TABLE IF NOT EXISTS knowledge_nodes (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- IPC/CrPC → BNS/BNSS Section Mappings
 CREATE TABLE IF NOT EXISTS section_mappings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   old_section TEXT NOT NULL,
@@ -40,7 +35,6 @@ CREATE TABLE IF NOT EXISTS section_mappings (
   UNIQUE(old_section, old_act)
 );
 
--- Court Format Templates
 CREATE TABLE IF NOT EXISTS court_formats (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   court_code TEXT UNIQUE NOT NULL,
@@ -50,7 +44,6 @@ CREATE TABLE IF NOT EXISTS court_formats (
   closing_format TEXT NOT NULL
 );
 
--- Legal Matters (demo + client matters)
 CREATE TABLE IF NOT EXISTS legal_matters (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   matter_id TEXT UNIQUE NOT NULL,
@@ -66,7 +59,6 @@ CREATE TABLE IF NOT EXISTS legal_matters (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Indian Kanoon Search Cache
 CREATE TABLE IF NOT EXISTS ik_case_cache (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   search_query TEXT UNIQUE NOT NULL,
@@ -74,7 +66,6 @@ CREATE TABLE IF NOT EXISTS ik_case_cache (
   searched_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Indexes for performance at scale (500+ nodes)
 CREATE INDEX IF NOT EXISTS idx_knowledge_practice_area ON knowledge_nodes(practice_area);
 CREATE INDEX IF NOT EXISTS idx_knowledge_node_type ON knowledge_nodes(node_type);
 CREATE INDEX IF NOT EXISTS idx_knowledge_tags ON knowledge_nodes USING GIN(tags);
@@ -82,7 +73,6 @@ CREATE INDEX IF NOT EXISTS idx_knowledge_matter ON knowledge_nodes(matter_id);
 CREATE INDEX IF NOT EXISTS idx_templates_practice ON legal_templates(practice_area, document_type);
 CREATE INDEX IF NOT EXISTS idx_ik_cache_query ON ik_case_cache(search_query);
 
--- Row Level Security (allow public read for demo)
 ALTER TABLE legal_templates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE knowledge_nodes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE section_mappings ENABLE ROW LEVEL SECURITY;

@@ -2,7 +2,7 @@ import { google } from "@ai-sdk/google";
 import { generateText } from "ai";
 
 export function getModel() {
-  return google("gemini-2.0-flash");
+  return google("gemini-2.5-flash");
 }
 
 export async function generateLegalText(
