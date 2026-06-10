@@ -25,12 +25,6 @@ export function LegalAIDemo() {
       .catch(console.error);
   }, []);
 
-  useEffect(() => {
-    if (selectedMatter) {
-      setQuery(selectedMatter.default_query);
-    }
-  }, [selectedMatter]);
-
   const handleGenerate = useCallback(async () => {
     if (!query.trim()) return;
     setLoading(true);
@@ -77,7 +71,11 @@ export function LegalAIDemo() {
         <MatterSelector
           matters={matters}
           selectedId={selectedMatter?.matter_id ?? null}
-          onSelect={setSelectedMatter}
+          onSelect={(matter) => {
+          setSelectedMatter(matter);
+          if (matter) setQuery(matter.default_query);
+          else setQuery("");
+        }}
         />
 
         <div className="space-y-3">

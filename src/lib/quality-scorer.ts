@@ -1,7 +1,6 @@
 import type {
   InjectionResult,
   LegalTemplate,
-  QualityChecks,
   QualityScoreResult,
 } from "./types";
 
